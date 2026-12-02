@@ -52,7 +52,7 @@ export default function Officina32Page() {
           <p className="officina32-kicker">Community</p>
           <h1 className="officina32-line">{INSTAGRAM_LINE}</h1>
           <p className="officina32-members">
-            {COMMUNITY_MEMBERS} persone nella community WhatsApp «{COMMUNITY_NAME}».
+            Organizziamo meet-up, seminari e workshop, sia online che offline. Valorizziamo la condivisione, lo stare insieme e i rapporti umani.
           </p>
           <a className="officina32-join" href={WHATSAPP_INVITE_URL} target="_blank" rel="noreferrer">
             Entra nella community
@@ -206,7 +206,7 @@ export default function Officina32Page() {
         }
         .officina32-members {
           margin: 14px 0 0;
-          max-width: 36ch;
+          max-width: 42ch;
           font-size: 16px;
           line-height: 1.55;
           color: #3a3a3a;
