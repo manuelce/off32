@@ -41,8 +41,8 @@ export default function Officina32Page() {
       <EventsJsonLd events={events.filter(event => event.kind === 'meet-up' || event.kind === 'seminario')} />
 
       <header className="officina32-bar">
-        <a href="/" className="officina32-logo" aria-label="OFF32, torna al sito">
-          <img src="/off32_cube.png" alt="" width={36} height={36} />
+        <a href="/" className="officina32-logo" aria-label="Officina32, torna al sito">
+          <img src="/officina32/logo.svg" alt="Officina32" width={180} height={36} />
         </a>
         <a className="officina32-back" href="/">Scopri OFF32</a>
       </header>
@@ -162,7 +162,7 @@ export default function Officina32Page() {
           gap: 16px;
           padding: 18px 5%;
         }
-        .officina32-logo img { display: block; width: 36px; height: auto; }
+        .officina32-logo img { display: block; height: 36px; width: auto; }
         .officina32-back {
           display: inline-block;
           border: 1px solid ${INK};
