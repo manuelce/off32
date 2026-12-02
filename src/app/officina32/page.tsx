@@ -8,7 +8,6 @@ import {
   COMMUNITY_MEMBERS,
   COMMUNITY_MEMBERS_LABEL,
   COMMUNITY_NAME,
-  INSTAGRAM_FOLLOWERS,
   INSTAGRAM_HANDLE,
   INSTAGRAM_LINE,
   INSTAGRAM_URL,
@@ -90,17 +89,6 @@ export default function Officina32Page() {
             persone
           </span>
         </figure>
-      </section>
-
-      <section className="officina32-facts" aria-label="Numeri della community">
-        <div>
-          <strong>{COMMUNITY_MEMBERS}</strong>
-          <span>Community</span>
-        </div>
-        <div>
-          <strong>{INSTAGRAM_FOLLOWERS}</strong>
-          <span>Instagram</span>
-        </div>
       </section>
 
       <Officina32Program />
@@ -309,31 +297,6 @@ export default function Officina32Page() {
           letter-spacing: -1px;
           line-height: 0.9;
           text-transform: none;
-        }
-        .officina32-facts {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 12px;
-          background: ${INK};
-          color: ${CREAM};
-          padding: 22px 5%;
-        }
-        .officina32-facts strong {
-          display: block;
-          font-family: 'Canela', Georgia, serif;
-          font-weight: 300;
-          font-size: clamp(36px, 8vw, 64px);
-          letter-spacing: -1.5px;
-          line-height: 0.9;
-          color: ${LIME};
-        }
-        .officina32-facts span {
-          display: block;
-          margin-top: 6px;
-          font-size: 11px;
-          font-weight: 700;
-          letter-spacing: 1.4px;
-          text-transform: uppercase;
         }
         .officina32-calendar,
         .officina32-community { padding: 56px 5% 8px; }
@@ -642,7 +605,6 @@ export default function Officina32Page() {
           .officina32-hero-figure { aspect-ratio: 5 / 4; min-height: 420px; }
           .officina32-polaroid { width: 22%; }
           .officina32-polaroid span { font-size: 22px; padding-bottom: 8px; }
-          .officina32-facts { padding: 28px 5%; }
           .officina32-calendar,
           .officina32-community { padding: 80px 5% 12px; }
           .officina32-board { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
