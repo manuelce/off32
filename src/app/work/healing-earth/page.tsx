@@ -57,6 +57,7 @@ function MediaBlock({ src, type = 'image', aspect = '16/9', bg = '#111', alt = '
           src={src}
           title="Healing Earth"
           allow="autoplay; fullscreen; picture-in-picture"
+          data-cmp-ab="2"
           style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0, pointerEvents: 'none' }}
         />
       </div>
@@ -108,6 +109,7 @@ export default function HealingEarthPage() {
             src={vimeoSrc(VIMEO.hero)}
             title="Healing Earth"
             allow="autoplay; fullscreen; picture-in-picture"
+            data-cmp-ab="2"
             style={{
               position: 'absolute',
               top: '50%',

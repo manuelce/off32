@@ -71,6 +71,13 @@ export default function RootLayout({
         {/* A plain synchronous script on purpose: next/script defers it and GTM would run first. */}
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}
         <script type="text/javascript" src="https://embeds.iubenda.com/widgets/31ee7b3d-1ffc-4819-8396-f52ab426f3bd.js" />
+        {/* Case-study videos are the page content. The cookie blocker was leaving the Vimeo players on about:blank even after consent. */}
+        <script
+          data-cmp-ab="1"
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var list=window.cmp_block_ignoredomains||(window.cmp_block_ignoredomains=[]);["player.vimeo.com","i.vimeocdn.com","f.vimeocdn.com"].forEach(function(domain){if(list.indexOf(domain)===-1)list.push(domain);});})();`,
+          }}
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
