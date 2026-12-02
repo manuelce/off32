@@ -50,8 +50,7 @@ export default function Officina32Page() {
       <section className="officina32-hero">
         <div className="officina32-hero-copy">
           <p className="officina32-kicker">Community</p>
-          <h1>Officina32</h1>
-          <p className="officina32-line">{INSTAGRAM_LINE}</p>
+          <h1 className="officina32-line">{INSTAGRAM_LINE}</h1>
           <p className="officina32-members">
             {COMMUNITY_MEMBERS} persone nella community WhatsApp «{COMMUNITY_NAME}».
           </p>
@@ -196,17 +195,8 @@ export default function Officina32Page() {
           padding: 8px 5% 36px;
           align-items: end;
         }
-        .officina32 h1 {
-          margin: 0;
-          font-family: 'Canela', Georgia, serif;
-          font-weight: 300;
-          font-size: clamp(56px, 14vw, 92px);
-          line-height: 0.84;
-          letter-spacing: -2px;
-          color: ${PURPLE};
-        }
         .officina32-line {
-          margin: 16px 0 0;
+          margin: 0;
           max-width: 16ch;
           font-family: 'Canela', Georgia, serif;
           font-weight: 300;
@@ -648,7 +638,6 @@ export default function Officina32Page() {
           }
           .officina32-hero-copy { display: flex; flex-direction: column; align-items: flex-start; }
           .officina32-hero-copy .officina32-join { margin-top: auto; }
-          .officina32 h1 { font-size: clamp(84px, 6.6vw, 112px); }
           .officina32-line { font-size: clamp(32px, 2.4vw, 44px); max-width: 14ch; }
           .officina32-hero-figure { aspect-ratio: 5 / 4; min-height: 420px; }
           .officina32-polaroid { width: 22%; }
