@@ -1,13 +1,16 @@
 type Officina32BarProps = {
   logoHref?: string
+  showLogo?: boolean
 }
 
-export default function Officina32Bar({ logoHref = '/' }: Officina32BarProps) {
+export default function Officina32Bar({ logoHref = '/', showLogo = true }: Officina32BarProps) {
   return (
-    <header className="officina32-bar">
-      <a href={logoHref} className="officina32-logo" aria-label="Officina32">
-        <img src="/officina32/logo.svg" alt="Officina32" width={180} height={36} />
-      </a>
+    <header className={showLogo ? 'officina32-bar' : 'officina32-bar is-logo-hidden'}>
+      {showLogo ? (
+        <a href={logoHref} className="officina32-logo" aria-label="Officina32">
+          <img src="/officina32/logo.svg" alt="Officina32" width={180} height={36} />
+        </a>
+      ) : null}
       <a className="officina32-back" href="/">Scopri OFF32</a>
       <style>{`
         .officina32-bar {
@@ -17,6 +20,7 @@ export default function Officina32Bar({ logoHref = '/' }: Officina32BarProps) {
           gap: 16px;
           padding: 18px 5%;
         }
+        .officina32-bar.is-logo-hidden { justify-content: flex-end; }
         .officina32-logo img { display: block; height: 36px; width: auto; }
         .officina32-bar .officina32-back {
           display: inline-block;

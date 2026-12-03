@@ -40,13 +40,12 @@ export default function Officina32Page() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }} />
       <EventsJsonLd events={events.filter(event => event.kind === 'meet-up' || event.kind === 'seminario')} />
 
-      <Officina32Bar />
+      <Officina32Bar showLogo={false} />
 
       <section className="officina32-stage" aria-label="Officina32">
         <span className="officina32-shape is-plus" aria-hidden="true" />
         <span className="officina32-shape is-disc" aria-hidden="true" />
         <span className="officina32-shape is-burst" aria-hidden="true" />
-        <span className="officina32-shape is-block" aria-hidden="true" />
         <p className="officina32-tag is-left">Community</p>
         <p className="officina32-tag is-right">18 gennaio</p>
         <img className="officina32-word" src="/officina32/logo-cream.svg" alt="Officina32" />
@@ -148,14 +147,12 @@ export default function Officina32Page() {
           font-family: 'Axiforma', 'Helvetica Neue', sans-serif;
           overflow-x: clip;
         }
-        .officina32-bar {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 16px;
-          padding: 18px 5%;
+        .officina32 > .officina32-bar {
+          background: ${PURPLE};
         }
-        .officina32-logo img { display: block; height: 36px; width: auto; }
+        .officina32 > .officina32-bar .officina32-back {
+          box-shadow: 3px 3px 0 ${RED};
+        }
         .officina32-stage {
           position: relative;
           overflow: hidden;
@@ -198,14 +195,6 @@ export default function Officina32Page() {
           height: 92px;
           background: ${LIME};
           clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
-        }
-        .officina32-shape.is-block {
-          left: 46%;
-          top: 38%;
-          width: 54px;
-          height: 86px;
-          background: ${RED};
-          transform: rotate(8deg);
         }
         .officina32-tag {
           position: absolute;
@@ -658,7 +647,6 @@ export default function Officina32Page() {
             linear-gradient(${CREAM}, ${CREAM}) center / 100% 16px no-repeat;
           }
           .officina32-shape.is-disc { width: 64px; height: 64px; }
-          .officina32-shape.is-block { width: 28px; height: 48px; }
           .officina32-polaroid.is-wide { display: none; }
           .officina32-polaroid { top: var(--mt); left: var(--ml); width: 26%; }
         }
