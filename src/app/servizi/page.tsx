@@ -42,7 +42,7 @@ const BRIDGES = [
     href: '/officina32',
     label: 'Community',
     title: 'Entra nella community',
-    text: 'Uno spazio di confronto. Dove le idee diventano progetti.',
+    text: "dove ogni connessione è un'opportunità",
   },
 ]
 

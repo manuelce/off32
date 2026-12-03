@@ -16,7 +16,7 @@ export const COMMUNITY_MEMBERS_LABEL = '80 persone, e in crescita'
 export const INSTAGRAM_FOLLOWERS = 679
 export const COMMUNITY_BOARD = 'Bacheca'
 export const COMMUNITY_GROUP = "OFF32 – dove ogni connessione è un'opportunità"
-export const INSTAGRAM_LINE = 'Uno spazio di confronto. Dove le idee diventano progetti.'
+export const INSTAGRAM_LINE = "dove ogni connessione è un'opportunità"
 export const COMMUNITY_BIO_MENTION = 'CommunityOFF32'
 
 export const PARTICIPATION_NOTE =
