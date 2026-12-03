@@ -48,7 +48,7 @@ export default function Officina32Page() {
         <span className="officina32-shape is-burst" aria-hidden="true" />
         <p className="officina32-tag is-left">Community</p>
         <p className="officina32-tag is-right">18 gennaio</p>
-        <img className="officina32-word" src="/officina32/logo-cream.svg" alt="Officina32" />
+        <img className="officina32-word" src="/officina32/logo.svg" alt="Officina32" />
       </section>
 
       <section className="officina32-hero">
@@ -151,6 +151,7 @@ export default function Officina32Page() {
           background: ${PURPLE};
         }
         .officina32 > .officina32-bar .officina32-back {
+          background: ${CREAM};
           box-shadow: 3px 3px 0 ${RED};
         }
         .officina32-stage {
@@ -249,7 +250,7 @@ export default function Officina32Page() {
           display: grid;
           grid-template-columns: 1fr;
           gap: 28px;
-          padding: 8px 5% 36px;
+          padding: 72px 5% 36px;
           align-items: end;
         }
         .officina32-line {
@@ -602,7 +603,7 @@ export default function Officina32Page() {
           .officina32-hero {
             grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
             gap: 48px;
-            padding: 12px 5% 56px;
+            padding: 96px 5% 56px;
             align-items: stretch;
           }
           .officina32-hero-copy { display: flex; flex-direction: column; align-items: flex-start; }
