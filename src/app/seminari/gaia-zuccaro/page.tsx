@@ -1,6 +1,5 @@
 import Officina32Bar from '@/components/Officina32Bar'
 import SeminarSignup from '@/components/SeminarSignup'
-import { PARTICIPATION_NOTE } from '@/lib/community'
 import { eventBySlug } from '@/lib/events'
 
 export default function GaiaSeminarPage() {
@@ -40,7 +39,9 @@ export default function GaiaSeminarPage() {
             <p className="seminar-ticket-when">{event.dateLabel}</p>
             {event.timeLabel ? <p className="seminar-ticket-zone">ore {event.timeLabel}</p> : null}
             <SeminarSignup dateLabel={event.dateLabel} timeLabel={event.timeLabel} />
-            <p className="seminar-ticket-note">{PARTICIPATION_NOTE}</p>
+            <p className="seminar-ticket-note">
+              Sarà un seminario gratuito, online su Google Meet. Basta iscriversi.
+            </p>
           </aside>
 
           <section className="seminar-summary">
