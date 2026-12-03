@@ -6,8 +6,6 @@ import {
   COMMUNITY_BIO_MENTION,
   COMMUNITY_BOARD,
   COMMUNITY_GROUP,
-  COMMUNITY_MEMBERS,
-  COMMUNITY_MEMBERS_LABEL,
   COMMUNITY_NAME,
   INSTAGRAM_HANDLE,
   INSTAGRAM_LINE,
@@ -90,10 +88,7 @@ export default function Officina32Page() {
               </li>
             ))}
           </ul>
-          <span className="officina32-sticker">
-            <strong>{COMMUNITY_MEMBERS}</strong>
-            persone
-          </span>
+          <span className="officina32-sticker">community</span>
         </figure>
       </section>
 
@@ -104,7 +99,7 @@ export default function Officina32Page() {
           <p className="officina32-kicker">Manifesto</p>
           <h2 id="officina32-manifesto">{INSTAGRAM_LINE}</h2>
           <p className="officina32-lead">
-            {COMMUNITY_NAME} è la community WhatsApp di OFF32. {COMMUNITY_MEMBERS_LABEL}. Nella bio di Instagram c’è {COMMUNITY_BIO_MENTION}.
+            {COMMUNITY_NAME} è la community WhatsApp di OFF32. Nella bio di Instagram c’è {COMMUNITY_BIO_MENTION}.
           </p>
         </div>
         <div className="officina32-grid">
@@ -361,17 +356,9 @@ export default function Officina32Page() {
           border: 2px solid ${INK};
           box-shadow: 5px 5px 0 ${INK};
           transform: rotate(6deg);
-          font-size: 11px;
-          font-weight: 700;
-          letter-spacing: 0.8px;
-          text-transform: uppercase;
-        }
-        .officina32-sticker strong {
-          font-family: 'Canela', Georgia, serif;
-          font-weight: 300;
-          font-size: 36px;
-          letter-spacing: -1px;
-          line-height: 0.9;
+          font-size: 16px;
+          font-weight: 800;
+          letter-spacing: 0.2px;
           text-transform: none;
         }
         .officina32-calendar,
