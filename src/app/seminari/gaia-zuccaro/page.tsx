@@ -1,6 +1,6 @@
 import Officina32Bar from '@/components/Officina32Bar'
 import SeminarSignup from '@/components/SeminarSignup'
-import { PARTICIPATION_NOTE, WHATSAPP_INVITE_URL } from '@/lib/community'
+import { PARTICIPATION_NOTE } from '@/lib/community'
 import { eventBySlug } from '@/lib/events'
 
 export default function GaiaSeminarPage() {
@@ -34,15 +34,12 @@ export default function GaiaSeminarPage() {
                 {event.timeLabel ? <><br />ore {event.timeLabel}</> : null}
               </span>
             </p>
-            <SeminarSignup dateLabel={event.dateLabel} timeLabel={event.timeLabel} />
           </header>
 
           <aside className="seminar-ticket">
             <p className="seminar-ticket-when">{event.dateLabel}</p>
             {event.timeLabel ? <p className="seminar-ticket-zone">ore {event.timeLabel}</p> : null}
-            <a className="seminar-join" href={WHATSAPP_INVITE_URL} target="_blank" rel="noreferrer">
-              Entra nella community
-            </a>
+            <SeminarSignup dateLabel={event.dateLabel} timeLabel={event.timeLabel} />
             <p className="seminar-ticket-note">{PARTICIPATION_NOTE}</p>
           </aside>
 
@@ -141,16 +138,11 @@ export default function GaiaSeminarPage() {
           color: #1a1a1a;
           font-size: 15px;
         }
-        .seminar-join {
+        .seminar-ticket .seminar-signup-open {
           display: block;
+          width: 100%;
           margin-top: 18px;
-          background: #fe3812;
-          color: #fff;
           text-align: center;
-          text-decoration: none;
-          font-size: 15px;
-          font-weight: 700;
-          padding: 14px 16px;
         }
         .seminar-ticket-note {
           margin: 14px 0 0;
