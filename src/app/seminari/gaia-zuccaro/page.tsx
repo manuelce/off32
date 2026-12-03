@@ -47,12 +47,17 @@ export default function GaiaSeminarPage() {
           <section className="seminar-summary">
             <h2>Descrizione</h2>
             <p>
-              Interaction designer: progetta interfacce utente e nuove brand identity. Si occupa di
-              formazione nel design da <strong>più di 20 anni</strong> e da <strong>8 anni</strong> coordina
-              il <strong>Master UI di Talent Garden Innovation School</strong>. Ha creato un{' '}
-              <strong>corso su Learnn</strong> per chi vuole avvicinarsi alla progettazione di interfacce
-              digitali. Si trova a <strong>Roma</strong> e lavora in remoto. È stata intervistata ai{' '}
-              <strong>Digital Design Days 2025</strong>, a Palermo, su design digitale e AI.
+              <strong>Gaia Zuccaro</strong> è interaction designer. Progetta interfacce utente e nuove
+              brand identity, e da <strong>più di 20 anni</strong> si occupa di formazione nel design.
+            </p>
+            <p>
+              Da <strong>8 anni</strong> coordina il <strong>Master UI di Talent Garden Innovation School</strong>.
+              Ha creato un <strong>corso su Learnn</strong> per chi vuole avvicinarsi alla progettazione
+              di interfacce digitali.
+            </p>
+            <p>
+              Si trova a <strong>Roma</strong> e lavora in remoto. Ai <strong>Digital Design Days 2025</strong>,
+              a Palermo, è stata intervistata su design digitale e AI.
             </p>
           </section>
         </div>
