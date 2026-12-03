@@ -11,6 +11,7 @@ const TYPES: Record<string, string> = {
   candidatura: 'Candidatura corso',
   altro: 'Altro',
   call: 'Call gratuita',
+  seminario: 'Seminario',
 }
 
 function escapeHtml(value: string) {
@@ -69,11 +70,14 @@ export async function POST(req: Request) {
   const safeLevel = escapeHtml(level)
   const safeGoal = escapeHtml(goal)
   const safeSchedule = escapeHtml(schedulePreference)
-  const reply = safeWhen
-    ? `Abbiamo ricevuto la richiesta per la call gratuita di 20 minuti: <strong>${safeWhen}</strong>. Ti confermiamo l'orario a breve.`
-    : courseSlug
-      ? 'Abbiamo ricevuto la tua candidatura al corso. Ti rispondiamo entro <strong>24 ore lavorative</strong>.'
-      : 'Abbiamo ricevuto il tuo messaggio. Ti rispondiamo entro <strong>24 ore lavorative</strong>.'
+  const isSeminar = String(body.contactType ?? '') === 'seminario'
+  const reply = isSeminar
+    ? `Abbiamo ricevuto la tua iscrizione al seminario con Gaia Zuccaro${safeWhen ? `: <strong>${safeWhen}</strong>` : ''}. Ti scriviamo a questo indirizzo i dettagli per partecipare.`
+    : safeWhen
+      ? `Abbiamo ricevuto la richiesta per la call gratuita di 20 minuti: <strong>${safeWhen}</strong>. Ti confermiamo l'orario a breve.`
+      : courseSlug
+        ? 'Abbiamo ricevuto la tua candidatura al corso. Ti rispondiamo entro <strong>24 ore lavorative</strong>.'
+        : 'Abbiamo ricevuto il tuo messaggio. Ti rispondiamo entro <strong>24 ore lavorative</strong>.'
 
   try {
     const transport = mailer()
@@ -109,7 +113,7 @@ export async function POST(req: Request) {
       await transport.sendMail({
         from: FROM,
         to: email,
-        subject: 'Messaggio ricevuto, OFF32',
+        subject: isSeminar ? 'Iscrizione ricevuta, seminario con Gaia Zuccaro' : 'Messaggio ricevuto, OFF32',
         html: `
           <div style="font-family: helvetica, sans-serif; max-width: 520px; margin: 0 auto; color: #0D0D0D;">
             <div style="background: #fe3812; padding: 24px 32px;">

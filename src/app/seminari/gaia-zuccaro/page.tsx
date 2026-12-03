@@ -1,4 +1,5 @@
 import Officina32Bar from '@/components/Officina32Bar'
+import SeminarSignup from '@/components/SeminarSignup'
 import { PARTICIPATION_NOTE, WHATSAPP_INVITE_URL } from '@/lib/community'
 import { eventBySlug } from '@/lib/events'
 
@@ -33,6 +34,7 @@ export default function GaiaSeminarPage() {
                 {event.timeLabel ? <><br />ore {event.timeLabel}</> : null}
               </span>
             </p>
+            <SeminarSignup dateLabel={event.dateLabel} timeLabel={event.timeLabel} />
           </header>
 
           <aside className="seminar-ticket">
