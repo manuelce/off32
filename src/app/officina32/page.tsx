@@ -234,9 +234,10 @@ export default function Officina32Page() {
           box-shadow: 3px 3px 0 ${PURPLE};
         }
         .officina32-back.is-on-dark {
-          border-color: ${CREAM};
-          color: ${CREAM};
-          box-shadow: 3px 3px 0 ${LIME};
+          background: ${CREAM};
+          border-color: ${INK};
+          color: ${INK};
+          box-shadow: 3px 3px 0 ${RED};
         }
         .officina32-kicker {
           margin: 0 0 10px;
