@@ -14,7 +14,7 @@ import {
 } from '@/lib/community'
 import { events } from '@/lib/events'
 import { OFFICINA_POLAROIDS } from '@/lib/officina32-polaroids'
-import { SITE_DESCRIPTION, SITE_URL } from '@/lib/seo'
+import { SITE_URL } from '@/lib/seo'
 
 const CREAM = '#F0EBE0'
 const INK = '#0D0D0D'
@@ -128,9 +128,9 @@ export default function Officina32Page() {
 
       <section className="officina32-close">
         <div>
-          <p className="officina32-kicker is-light">Il sito</p>
-          <h2>OFF32</h2>
-          <p>{SITE_DESCRIPTION}</p>
+          <p className="officina32-kicker is-light">community</p>
+          <img className="officina32-close-logo" src="/officina32/logo.svg" alt="Officina32" />
+          <p>Officina32 è la community di OFF32. Organizziamo meet-up, seminari e workshop, sia online che offline. Valorizziamo la condivisione, lo stare insieme e i rapporti umani.</p>
         </div>
         <a className="officina32-back is-on-dark" href="/">Scopri OFF32</a>
       </section>
@@ -586,7 +586,12 @@ export default function Officina32Page() {
           background: ${PURPLE};
           color: ${CREAM};
         }
-        .officina32-close h2 { color: ${CREAM}; }
+        .officina32-close-logo {
+          display: block;
+          width: min(420px, 82%);
+          height: auto;
+          margin-top: 10px;
+        }
         .officina32-close p:last-child {
           margin: 12px 0 0;
           max-width: 46ch;
