@@ -139,6 +139,12 @@ function GaiaSeminar() {
         <ul className="officina32-meta">
           <li>Quando: {eventWhen(event)}</li>
         </ul>
+        {event.href ? (
+          <div className="officina32-card-foot">
+            <span />
+            <a href={event.href}>{event.cta ?? 'Scopri il seminario'}</a>
+          </div>
+        ) : null}
       </div>
     </article>
   )

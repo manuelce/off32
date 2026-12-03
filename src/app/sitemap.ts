@@ -20,6 +20,8 @@ const paths = [
   '/about/elisabetta-caria',
   '/workshop',
   '/full-stack',
+  '/officina32',
+  '/seminari/gaia-zuccaro',
   '/blog',
   '/contatti',
   '/servizi',

@@ -13,6 +13,8 @@ export const EVENT_KIND_LABEL: Record<EventKind, string> = {
   corso: 'Corso',
 }
 
+export const SEMINARIO_GAIA_PATH = '/seminari/gaia-zuccaro'
+
 export type Off32Event = {
   slug: string
   kind: EventKind
@@ -100,8 +102,8 @@ export const events: Off32Event[] = [
     audience: null,
     price: null,
     status: 'upcoming',
-    href: null,
-    cta: null,
+    href: SEMINARIO_GAIA_PATH,
+    cta: 'Scopri il seminario',
     image: '/officina32/gaia-zuccaro.webp',
     imageAlt: 'Gaia Zuccaro sul palco',
   },
