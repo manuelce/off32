@@ -2,6 +2,33 @@ import Officina32Bar from '@/components/Officina32Bar'
 import SeminarSignup from '@/components/SeminarSignup'
 import { eventBySlug } from '@/lib/events'
 
+const works = [
+  {
+    title: 'DatoBello',
+    text: 'Un dato al giorno, raccontato con una visualizzazione diversa ogni volta.',
+    href: 'https://datobello.vercel.app/landing',
+    image: '/officina32/gaia/datobello.webp',
+  },
+  {
+    title: 'Padel Weather',
+    text: 'Meteo e calendario, per scegliere quando giocare a padel.',
+    href: 'https://padelweather.xyz/',
+    image: '/officina32/gaia/padel-weather.webp',
+  },
+  {
+    title: 'Padel Score',
+    text: 'Il punteggio del padel, su Apple Watch.',
+    href: 'https://padelscore.framer.website/',
+    image: '/officina32/gaia/padel-score.webp',
+  },
+  {
+    title: 'Branding folio',
+    text: 'Una brand identity con un’anima anni ’70.',
+    href: 'https://www.figma.com/proto/LQqrWbARIx0UXI0pVEpxdI/Brand-Portfolio?node-id=1-51&scaling=scale-down&starting-point-node-id=1%3A5',
+    image: '/officina32/gaia/branding.webp',
+  },
+]
+
 export default function GaiaSeminarPage() {
   const event = eventBySlug('seminario-gaia-zuccaro')
   if (!event) return null
@@ -61,6 +88,23 @@ export default function GaiaSeminarPage() {
             </p>
           </section>
         </div>
+
+        <section className="seminar-works">
+          <h2>Lavori</h2>
+          <ul>
+            {works.map(work => (
+              <li key={work.href}>
+                <a href={work.href} target="_blank" rel="noreferrer">
+                  <img src={work.image} alt="" />
+                  <span>
+                    <strong>{work.title}</strong>
+                    {work.text}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
       <style>{`
         .seminar {
@@ -170,6 +214,53 @@ export default function GaiaSeminarPage() {
           color: #2a2a2a;
         }
         .seminar-summary strong { font-weight: 800; color: #1a1a1a; }
+        .seminar-works { margin-top: 56px; }
+        .seminar-works h2 {
+          margin: 0;
+          font-size: 22px;
+          font-weight: 800;
+          letter-spacing: -0.3px;
+        }
+        .seminar-works ul {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 14px;
+          margin: 16px 0 0;
+          padding: 0;
+          list-style: none;
+        }
+        .seminar-works a {
+          display: flex;
+          flex-direction: column;
+          height: 100%;
+          background: #fff;
+          border: 1px solid #e4ddd2;
+          color: inherit;
+          text-decoration: none;
+        }
+        .seminar-works a:hover { box-shadow: 4px 4px 0 #694aff; }
+        .seminar-works img {
+          display: block;
+          width: 100%;
+          aspect-ratio: 1;
+          object-fit: cover;
+          background: #0D0D0D;
+        }
+        .seminar-works a span {
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+          padding: 14px 14px 16px;
+          font-size: 13px;
+          line-height: 1.45;
+          color: #5c564e;
+        }
+        .seminar-works strong {
+          color: #1a1a1a;
+          font-size: 15px;
+          font-weight: 800;
+          letter-spacing: -0.2px;
+        }
         @media (min-width: 900px) {
           .seminar-grid {
             grid-template-columns: minmax(0, 1fr) 300px;
@@ -184,6 +275,10 @@ export default function GaiaSeminarPage() {
             grid-row: 1 / span 2;
             position: sticky;
             top: 24px;
+          }
+          .seminar-works ul {
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
           }
         }
       `}</style>
