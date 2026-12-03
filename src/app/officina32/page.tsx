@@ -404,7 +404,7 @@ export default function Officina32Page() {
         .officina32-board {
           display: grid;
           grid-template-columns: 1fr;
-          gap: 16px;
+          gap: 32px 40px;
           margin-top: 28px;
           align-items: stretch;
         }
@@ -427,6 +427,33 @@ export default function Officina32Page() {
           min-width: 0;
         }
         .officina32-card { display: flex; flex-direction: column; height: 100%; }
+        .officina32-board .officina32-card {
+          position: relative;
+          box-shadow: 16px 22px 18px rgba(13, 13, 13, 0.14);
+        }
+        .officina32-board .officina32-card::before,
+        .officina32-board .officina32-card::after {
+          content: '';
+          position: absolute;
+          pointer-events: none;
+          border: 1px solid ${INK};
+        }
+        .officina32-board .officina32-card::before {
+          left: calc(100% + 1px);
+          top: -1px;
+          width: 18px;
+          height: calc(100% + 16px);
+          background: #e4dcd0;
+          clip-path: polygon(0 0, 0 calc(100% - 16px), 100% 100%, 100% 16px);
+        }
+        .officina32-board .officina32-card::after {
+          left: -1px;
+          top: calc(100% + 1px);
+          width: calc(100% + 18px);
+          height: 16px;
+          background: #d4cbbd;
+          clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 100%, 18px 100%);
+        }
         .officina32-sheet {
           display: grid;
           grid-template-columns: 1fr;
@@ -610,7 +637,7 @@ export default function Officina32Page() {
           .officina32-polaroid span { font-size: 22px; padding-bottom: 8px; }
           .officina32-calendar,
           .officina32-community { padding: 80px 5% 12px; }
-          .officina32-board { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+          .officina32-board { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 40px; }
           .officina32-card-photo { height: 200px; }
           .officina32-sheet {
             grid-template-columns: minmax(280px, 0.9fr) 1.2fr;
