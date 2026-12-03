@@ -47,7 +47,8 @@ export default function Officina32Page() {
         <span className="officina32-shape is-disc" aria-hidden="true" />
         <span className="officina32-shape is-burst" aria-hidden="true" />
         <p className="officina32-tag is-left">Community</p>
-        <p className="officina32-tag is-right">18 gennaio</p>
+        <p className="officina32-tag is-workshop">workshop</p>
+        <p className="officina32-tag is-right">meet-up</p>
         <img className="officina32-word" src="/officina32/logo.svg" alt="Officina32" />
       </section>
 
@@ -213,6 +214,11 @@ export default function Officina32Page() {
           left: 7%;
           bottom: 16%;
           transform: rotate(-12deg);
+        }
+        .officina32-tag.is-workshop {
+          right: 16%;
+          bottom: 18%;
+          transform: rotate(10deg);
         }
         .officina32-tag.is-right {
           right: 8%;
