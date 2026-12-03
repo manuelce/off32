@@ -42,6 +42,16 @@ export default function Officina32Page() {
 
       <Officina32Bar />
 
+      <section className="officina32-stage" aria-label="Officina32">
+        <span className="officina32-shape is-plus" aria-hidden="true" />
+        <span className="officina32-shape is-disc" aria-hidden="true" />
+        <span className="officina32-shape is-burst" aria-hidden="true" />
+        <span className="officina32-shape is-block" aria-hidden="true" />
+        <p className="officina32-tag is-left">Community</p>
+        <p className="officina32-tag is-right">18 gennaio</p>
+        <img className="officina32-word" src="/officina32/logo-cream.svg" alt="Officina32" />
+      </section>
+
       <section className="officina32-hero">
         <div className="officina32-hero-copy">
           <p className="officina32-kicker">Community</p>
@@ -146,6 +156,80 @@ export default function Officina32Page() {
           padding: 18px 5%;
         }
         .officina32-logo img { display: block; height: 36px; width: auto; }
+        .officina32-stage {
+          position: relative;
+          overflow: hidden;
+          background: ${PURPLE};
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 9vh 0 10vh;
+        }
+        .officina32-word {
+          position: relative;
+          z-index: 2;
+          display: block;
+          width: min(1320px, 108%);
+          height: auto;
+        }
+        .officina32-shape { position: absolute; z-index: 3; }
+        .officina32-shape.is-plus {
+          top: 22%;
+          left: 4%;
+          width: 88px;
+          height: 88px;
+          background:
+            linear-gradient(${CREAM}, ${CREAM}) center / 26px 100% no-repeat,
+            linear-gradient(${CREAM}, ${CREAM}) center / 100% 26px no-repeat;
+          transform: rotate(-18deg);
+        }
+        .officina32-shape.is-disc {
+          top: 14%;
+          right: 8%;
+          width: 108px;
+          height: 108px;
+          border-radius: 50%;
+          background: ${LIME};
+        }
+        .officina32-shape.is-burst {
+          right: 6%;
+          bottom: 12%;
+          width: 92px;
+          height: 92px;
+          background: ${LIME};
+          clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+        }
+        .officina32-shape.is-block {
+          left: 46%;
+          top: 38%;
+          width: 54px;
+          height: 86px;
+          background: ${RED};
+          transform: rotate(8deg);
+        }
+        .officina32-tag {
+          position: absolute;
+          z-index: 4;
+          margin: 0;
+          background: ${LIME};
+          color: ${INK};
+          font-size: 13px;
+          font-weight: 800;
+          letter-spacing: 0.2px;
+          padding: 8px 14px;
+          box-shadow: 4px 4px 0 ${INK};
+        }
+        .officina32-tag.is-left {
+          left: 7%;
+          bottom: 16%;
+          transform: rotate(-12deg);
+        }
+        .officina32-tag.is-right {
+          right: 8%;
+          top: 18%;
+          background: ${CREAM};
+          transform: rotate(14deg);
+        }
         .officina32-back {
           display: inline-block;
           border: 1px solid ${INK};
@@ -565,6 +649,16 @@ export default function Officina32Page() {
           .officina32-close .officina32-back { flex: 0 0 auto; }
         }
         @media (max-width: 899px) {
+          .officina32-stage { min-height: 420px; padding: 56px 4% 64px; }
+          .officina32-word { width: 96%; }
+          .officina32-shape.is-plus,
+          .officina32-shape.is-burst { width: 56px; height: 56px; }
+          .officina32-shape.is-plus { background:
+            linear-gradient(${CREAM}, ${CREAM}) center / 16px 100% no-repeat,
+            linear-gradient(${CREAM}, ${CREAM}) center / 100% 16px no-repeat;
+          }
+          .officina32-shape.is-disc { width: 64px; height: 64px; }
+          .officina32-shape.is-block { width: 28px; height: 48px; }
           .officina32-polaroid.is-wide { display: none; }
           .officina32-polaroid { top: var(--mt); left: var(--ml); width: 26%; }
         }
