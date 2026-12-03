@@ -65,7 +65,7 @@ export default function GaiaSeminarPage() {
           font-family: 'Axiforma', 'Helvetica Neue', sans-serif;
         }
         .seminar-body { padding: 8px 5% 96px; }
-        .seminar-hero { margin: 0; }
+        .seminar-hero { margin: 0 0 4px; box-shadow: 10px 10px 0 #694aff; }
         .seminar-hero img {
           display: block;
           width: 100%;

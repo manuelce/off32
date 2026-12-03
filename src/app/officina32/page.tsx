@@ -455,7 +455,7 @@ export default function Officina32Page() {
           background: ${INK};
           color: ${CREAM};
           border: 1px solid ${INK};
-          box-shadow: 3px 3px 0 ${RED};
+          box-shadow: 3px 3px 0 ${PURPLE};
           text-decoration: none;
           font-size: 11px;
           font-weight: 700;
