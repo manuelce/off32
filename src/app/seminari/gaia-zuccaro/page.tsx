@@ -46,7 +46,14 @@ export default function GaiaSeminarPage() {
 
           <section className="seminar-summary">
             <h2>Descrizione</h2>
-            <p>{event.summary}</p>
+            <p>
+              Interaction designer: progetta interfacce utente e nuove brand identity. Si occupa di
+              formazione nel design da <strong>più di 20 anni</strong> e da <strong>8 anni</strong> coordina
+              il <strong>Master UI di Talent Garden Innovation School</strong>. Ha creato un{' '}
+              <strong>corso su Learnn</strong> per chi vuole avvicinarsi alla progettazione di interfacce
+              digitali. Si trova a <strong>Roma</strong> e lavora in remoto. È stata intervistata ai{' '}
+              <strong>Digital Design Days 2025</strong>, a Palermo, su design digitale e AI.
+            </p>
           </section>
         </div>
       </div>
@@ -162,6 +169,7 @@ export default function GaiaSeminarPage() {
           line-height: 1.65;
           color: #2a2a2a;
         }
+        .seminar-summary strong { font-weight: 800; color: #1a1a1a; }
         @media (min-width: 900px) {
           .seminar-grid {
             grid-template-columns: minmax(0, 1fr) 300px;
