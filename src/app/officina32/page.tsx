@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Officina32Bar from '@/components/Officina32Bar'
 import Officina32Program from '@/components/Officina32Program'
 import { EventsJsonLd } from '@/components/ServiceJsonLd'
 import {
@@ -39,12 +40,7 @@ export default function Officina32Page() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageLd) }} />
       <EventsJsonLd events={events.filter(event => event.kind === 'meet-up' || event.kind === 'seminario')} />
 
-      <header className="officina32-bar">
-        <a href="/" className="officina32-logo" aria-label="Officina32, torna al sito">
-          <img src="/officina32/logo.svg" alt="Officina32" width={180} height={36} />
-        </a>
-        <a className="officina32-back" href="/">Scopri OFF32</a>
-      </header>
+      <Officina32Bar />
 
       <section className="officina32-hero">
         <div className="officina32-hero-copy">

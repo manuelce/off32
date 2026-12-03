@@ -8,6 +8,10 @@ export const NAV_LINKS = [
   { label: 'Contatti', href: '/contatti' },
 ] as const
 
+export function usesOfficinaNav(pathname: string) {
+  return pathname === '/officina32' || pathname.startsWith('/seminari/')
+}
+
 /** Stesse voci della nav, più le pagine legali già presenti nel footer. */
 export const FOOTER_LINKS = [
   ...NAV_LINKS,

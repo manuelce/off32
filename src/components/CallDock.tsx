@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { usePathname } from 'next/navigation'
+import { usesOfficinaNav } from '@/lib/site-nav'
 
 type Status = 'idle' | 'loading' | 'success' | 'error'
 
@@ -175,7 +176,7 @@ export default function CallDock() {
   const canGoBack = prevKey > dayKey(today.year, today.month, 1)
   const canGoForward = dayKey(nextMonth.year, nextMonth.month, 1) <= lastKey
 
-  if (pathname === '/officina32') return null
+  if (usesOfficinaNav(pathname)) return null
 
   return (
     <>

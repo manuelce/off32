@@ -1,3 +1,4 @@
+import Officina32Bar from '@/components/Officina32Bar'
 import { PARTICIPATION_NOTE, WHATSAPP_INVITE_URL } from '@/lib/community'
 import { eventBySlug, eventWhen } from '@/lib/events'
 
@@ -7,7 +8,8 @@ export default function GaiaSeminarPage() {
 
   return (
     <main className="seminar">
-      <a className="seminar-back" href="/officina32">← Officina32</a>
+      <Officina32Bar logoHref="/officina32" />
+      <div className="seminar-body">
       <article className="seminar-sheet">
         <div className="seminar-photo">
           <img src={event.image ?? '/officina32/gaia-zuccaro.webp'} alt={event.imageAlt ?? 'Gaia Zuccaro sul palco'} />
@@ -24,24 +26,15 @@ export default function GaiaSeminarPage() {
           </a>
         </div>
       </article>
+      </div>
       <style>{`
         .seminar {
           min-height: 100vh;
           background: #F0EBE0;
           color: #0D0D0D;
           font-family: 'Axiforma', 'Helvetica Neue', sans-serif;
-          padding: 28px 5% 80px;
         }
-        .seminar-back {
-          display: inline-block;
-          margin-bottom: 22px;
-          color: #0D0D0D;
-          font-size: 11px;
-          font-weight: 700;
-          letter-spacing: 1.4px;
-          text-transform: uppercase;
-          text-decoration: none;
-        }
+        .seminar-body { padding: 8px 5% 80px; }
         .seminar-sheet {
           display: grid;
           grid-template-columns: 1fr;

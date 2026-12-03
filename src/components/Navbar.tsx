@@ -1,7 +1,7 @@
 'use client'
 import { useEffect } from 'react'
 import { usePathname } from 'next/navigation'
-import { NAV_LINKS } from '@/lib/site-nav'
+import { NAV_LINKS, usesOfficinaNav } from '@/lib/site-nav'
 
 const CALL_LABEL = "Call '20"
 
@@ -19,7 +19,7 @@ function isCurrent(pathname: string, href: string) {
 
 export default function Navbar() {
   const pathname = usePathname()
-  const isOfficinaLanding = pathname === '/officina32'
+  const isOfficinaLanding = usesOfficinaNav(pathname)
   const isFullStack = pathname === '/full-stack' || pathname.startsWith('/full-stack/')
   const isContatti = pathname === '/contatti' || pathname.startsWith('/contatti/')
   const isPillNav = isFullStack
