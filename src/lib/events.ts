@@ -203,7 +203,7 @@ export function detailsInCommunity(event: Off32Event) {
 export function eventWhen(event: Off32Event) {
   const parts = [
     event.dateLabel,
-    event.timeLabel ? `ore ${event.timeLabel} (ora di Roma)` : null,
+    event.timeLabel ? `ore ${event.timeLabel}` : null,
   ].filter(Boolean)
   return parts.join(' · ')
 }

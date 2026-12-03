@@ -4,7 +4,7 @@ import { SEMINARIO_GAIA_PATH } from '@/lib/events'
 
 const title = 'Seminario con Gaia Zuccaro · OFF32'
 const description =
-  'Seminario OFF32 con Gaia Zuccaro, interaction designer. Lunedì 18 gennaio 2027, dalle 20:00 alle 22:00 (ora di Roma).'
+  'Seminario OFF32 con Gaia Zuccaro, interaction designer. Lunedì 18 gennaio 2027, dalle 20:00 alle 22:00.'
 
 export const metadata: Metadata = {
   title: { absolute: title },

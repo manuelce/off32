@@ -30,14 +30,14 @@ export default function GaiaSeminarPage() {
               </svg>
               <span>
                 {event.dateLabel}
-                {event.timeLabel ? <><br />ore {event.timeLabel} (ora di Roma)</> : null}
+                {event.timeLabel ? <><br />ore {event.timeLabel}</> : null}
               </span>
             </p>
           </header>
 
           <aside className="seminar-ticket">
             <p className="seminar-ticket-when">{event.dateLabel}</p>
-            {event.timeLabel ? <p className="seminar-ticket-zone">ore {event.timeLabel} (ora di Roma)</p> : null}
+            {event.timeLabel ? <p className="seminar-ticket-zone">ore {event.timeLabel}</p> : null}
             <a className="seminar-join" href={WHATSAPP_INVITE_URL} target="_blank" rel="noreferrer">
               Entra nella community
             </a>

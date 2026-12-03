@@ -101,7 +101,7 @@ export default function CallDock() {
 
   const cells = monthCells(cursor.year, cursor.month)
   const times = day ? slotsFor(day, todayKey, today.minutes) : []
-  const when = day && slot !== null ? `${dayLabel(day)}, ${clock(slot)}–${clock(slot + SLOT)} (ora di Roma)` : ''
+  const when = day && slot !== null ? `${dayLabel(day)}, ${clock(slot)}–${clock(slot + SLOT)}` : ''
 
   function close() {
     setOpen(false)
