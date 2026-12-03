@@ -331,6 +331,15 @@ export default function Officina32Page() {
           cursor: pointer;
         }
         .officina32-filter.is-on { background: ${PURPLE}; border-color: ${PURPLE}; color: ${CREAM}; }
+        .officina32-era { margin-top: 36px; }
+        .officina32-era h3 {
+          margin: 0;
+          font-family: 'Canela', Georgia, serif;
+          font-weight: 300;
+          font-size: clamp(32px, 4vw, 48px);
+          letter-spacing: -1px;
+          line-height: 1;
+        }
         .officina32-board {
           display: grid;
           grid-template-columns: 1fr;
@@ -503,78 +512,6 @@ export default function Officina32Page() {
         }
         .officina32-group { margin-top: auto; color: ${INK}; }
         .officina32-group strong { color: ${INK}; }
-        .officina32-rail { position: relative; margin-top: 48px; padding: 8px 5% 36px; }
-        .officina32-track { position: relative; }
-        .officina32-linebar {
-          position: absolute;
-          top: 0;
-          left: 50%;
-          width: 100vw;
-          height: 2px;
-          transform: translateX(-50%);
-          background: ${INK};
-        }
-        .officina32-row {
-          display: flex;
-          gap: 14px;
-          overflow-x: auto;
-          padding: 0 2px 24px;
-          scroll-snap-type: x mandatory;
-        }
-        .officina32-pass {
-          position: relative;
-          flex: 0 0 min(78vw, 240px);
-          scroll-snap-align: start;
-          display: flex;
-          flex-direction: column;
-          gap: 8px;
-          min-height: 250px;
-          margin-top: 16px;
-          padding: 22px 14px 14px;
-          border: 2px solid ${INK};
-          text-decoration: none;
-          transform: rotate(var(--tilt));
-        }
-        .officina32-clip {
-          position: absolute;
-          top: -18px;
-          left: 50%;
-          width: 16px;
-          height: 22px;
-          margin-left: -8px;
-          background: ${CREAM};
-          border: 2px solid ${INK};
-        }
-        .officina32-clip::before {
-          content: '';
-          position: absolute;
-          top: 4px;
-          left: 3px;
-          width: 6px;
-          height: 6px;
-          border: 2px solid ${INK};
-          border-radius: 50%;
-        }
-        .officina32-pass-kicker,
-        .officina32-pass-label {
-          font-size: 11px;
-          font-weight: 700;
-          letter-spacing: 0.6px;
-          text-transform: uppercase;
-        }
-        .officina32-pass-title {
-          font-family: 'Canela', Georgia, serif;
-          font-weight: 300;
-          font-size: 28px;
-          letter-spacing: -0.6px;
-          line-height: 0.95;
-        }
-        .officina32-pass-line { font-size: 13px; line-height: 1.4; }
-        .officina32-barcode {
-          margin-top: auto;
-          height: 26px;
-          background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 3px, currentColor 3px 5px, transparent 5px 8px);
-        }
         .officina32-close {
           display: flex;
           flex-direction: column;
@@ -622,21 +559,6 @@ export default function Officina32Page() {
           .officina32-sheet .officina32-card-body { padding: 28px; }
           .officina32-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
           .officina32-grid article { min-height: 300px; }
-          .officina32-kinds li {
-            display: grid;
-            grid-template-columns: 200px 1fr;
-            align-items: baseline;
-            column-gap: 24px;
-          }
-          .officina32-row {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 320px));
-            justify-content: start;
-            overflow: visible;
-            gap: 48px;
-            padding-bottom: 28px;
-          }
-          .officina32-pass { flex: none; width: auto; min-height: 270px; }
           .officina32-close {
             flex-direction: row;
             align-items: flex-end;
@@ -649,37 +571,6 @@ export default function Officina32Page() {
         @media (max-width: 899px) {
           .officina32-polaroid.is-wide { display: none; }
           .officina32-polaroid { top: var(--mt); left: var(--ml); width: 26%; }
-          .officina32-linebar { display: none; }
-          .officina32-row {
-            flex-direction: column;
-            overflow: visible;
-            gap: 40px;
-            padding: 10px 0 12px;
-          }
-          .officina32-pass {
-            flex: none;
-            width: 100%;
-            min-height: 210px;
-            transform: none;
-          }
-          .officina32-pass::after {
-            content: '';
-            position: absolute;
-            top: -10px;
-            left: 50%;
-            width: 100vw;
-            height: 2px;
-            transform: translateX(-50%);
-            background: ${INK};
-          }
-          .officina32-pass-title { font-size: 34px; }
-        }
-        @media (hover: hover) {
-          .officina32-pass { transition: transform 0.25s ease; }
-          .officina32-pass:hover { transform: rotate(0deg) translateY(3px); }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .officina32-pass { transform: none; }
         }
       `}</style>
     </main>

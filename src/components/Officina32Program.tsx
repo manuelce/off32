@@ -11,13 +11,6 @@ import {
   type Off32Event,
 } from '@/lib/events'
 
-const CREAM = '#F0EBE0'
-const INK = '#0D0D0D'
-const PURPLE = '#694aff'
-const LIME = '#9fff00'
-
-const TONES = ['#fe3812', INK, PURPLE] as const
-
 const FILTERS = ['Tutti', 'Seminari', 'Meet-up', 'Workshop'] as const
 type Filter = (typeof FILTERS)[number]
 type GroupId = Exclude<Filter, 'Tutti'>
@@ -28,24 +21,6 @@ const GROUPS: { id: GroupId; kind: EventKind }[] = [
   { id: 'Workshop', kind: 'workshop' },
 ]
 
-function ink(tone: string) {
-  return tone === CREAM || tone === LIME ? INK : CREAM
-}
-
-const MONTHS = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic']
-
-function shortDate(iso: string) {
-  const [year, month, day] = iso.split('-')
-  return `${Number(day)} ${MONTHS[Number(month) - 1]} ${year}`
-}
-
-function passLine(event: Off32Event) {
-  if (event.date) {
-    return [event.timeLabel ? `ore ${event.timeLabel}` : null, event.format].filter(Boolean).join(' · ')
-  }
-  return [event.duration, event.format].filter(Boolean).join(' · ')
-}
-
 function focusFor(event: Off32Event) {
   return event.slug === 'brand-identity-ai' ? 'center 42%' : 'center center'
 }
@@ -54,89 +29,79 @@ function eventsFor(kind: EventKind) {
   return events.filter(event => event.kind === kind)
 }
 
+function isPast(event: Off32Event) {
+  if (event.status === 'past') return true
+  if (!event.date) return false
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Rome' })
+  return event.date < today
+}
+
 export default function Officina32Program() {
   const [filter, setFilter] = useState<Filter>('Tutti')
   const visible = GROUPS.filter(group => filter === 'Tutti' || group.id === filter)
-  const passes = visible.flatMap(group => group.kind === 'meet-up' ? eventsFor(group.kind) : [])
+  const pieces = visible.flatMap(group => cardsFor(group))
+  const future = pieces.filter(piece => !piece.past)
+  const past = pieces.filter(piece => piece.past)
 
   return (
-    <>
-      <section className="officina32-calendar" aria-labelledby="officina32-calendario">
-        <div className="officina32-calendar-head">
-          <p className="officina32-kicker">Calendario</p>
-          <h2 id="officina32-calendario">In calendario</h2>
-          <p className="officina32-lead">
-            Workshop, meet-up e seminari. Il calendario della community OFF32. Per partecipare, entra nella community: lì arrivano i dettagli.
-          </p>
-          <div className="officina32-filters" role="tablist" aria-label="Filtra il calendario">
-            {FILTERS.map(item => (
-              <button
-                key={item}
-                type="button"
-                role="tab"
-                aria-selected={filter === item}
-                className={filter === item ? 'officina32-filter is-on' : 'officina32-filter'}
-                onClick={() => setFilter(item)}
-              >
-                {item}
-              </button>
-            ))}
+    <section className="officina32-calendar" aria-labelledby="officina32-calendario">
+      <div className="officina32-calendar-head">
+        <p className="officina32-kicker">Calendario</p>
+        <h2 id="officina32-calendario">In calendario</h2>
+        <p className="officina32-lead">
+          Workshop, meet-up e seminari. Il calendario della community OFF32. Per partecipare, entra nella community: lì arrivano i dettagli.
+        </p>
+        <div className="officina32-filters" role="tablist" aria-label="Filtra il calendario">
+          {FILTERS.map(item => (
+            <button
+              key={item}
+              type="button"
+              role="tab"
+              aria-selected={filter === item}
+              className={filter === item ? 'officina32-filter is-on' : 'officina32-filter'}
+              onClick={() => setFilter(item)}
+            >
+              {item}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {future.length > 0 ? (
+        <div className="officina32-era">
+          <h3>Eventi futuri</h3>
+          <div className="officina32-board">
+            {future.map(piece => piece.node)}
           </div>
         </div>
-
-        <div className="officina32-board">
-          {visible.flatMap(group => {
-            if (group.kind === 'workshop') return [<WorkshopPlaceholder key="workshop-placeholder" />]
-            if (group.kind === 'seminario') return [<GaiaSeminar key="seminario-gaia" />]
-            return eventsFor(group.kind).map(event => <EventPiece key={event.slug} event={event} />)
-          })}
-        </div>
-      </section>
-
-      {passes.length > 0 ? (
-        <section className="officina32-rail" aria-label="Pass degli appuntamenti">
-          <div className="officina32-track">
-            <div className="officina32-linebar" aria-hidden="true" />
-            <div className="officina32-row">
-              {passes.map((event, index) => {
-                const tone = TONES[index % TONES.length]
-                const external = Boolean(event.href?.startsWith('http'))
-                const inner = (
-                  <>
-                    <span className="officina32-clip" aria-hidden="true" />
-                    <span className="officina32-pass-kicker">{event.date ? shortDate(event.date) : 'Senza data'}</span>
-                    <span className="officina32-pass-label">{EVENT_KIND_LABEL[event.kind]}</span>
-                    <span className="officina32-pass-title">{event.title}</span>
-                    <span className="officina32-pass-line">{passLine(event)}</span>
-                    <span className="officina32-barcode" aria-hidden="true" />
-                  </>
-                )
-                const style = { background: tone, color: ink(tone), ['--tilt' as string]: `${index % 2 === 0 ? -2 : 1.6}deg` }
-                if (!event.href) {
-                  return (
-                    <article key={event.slug} className="officina32-pass" style={style}>
-                      {inner}
-                    </article>
-                  )
-                }
-                return (
-                  <a
-                    key={event.slug}
-                    className="officina32-pass"
-                    href={event.href}
-                    style={style}
-                    {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
-                  >
-                    {inner}
-                  </a>
-                )
-              })}
-            </div>
-          </div>
-        </section>
       ) : null}
-    </>
+
+      {past.length > 0 ? (
+        <div className="officina32-era">
+          <h3>Eventi passati</h3>
+          <div className="officina32-board">
+            {past.map(piece => piece.node)}
+          </div>
+        </div>
+      ) : null}
+    </section>
   )
+}
+
+function cardsFor(group: { kind: EventKind }) {
+  if (group.kind === 'workshop') {
+    return [{ key: 'workshop-placeholder', past: false, node: <WorkshopPlaceholder key="workshop-placeholder" /> }]
+  }
+  if (group.kind === 'seminario') {
+    const event = events.find(item => item.kind === 'seminario')
+    if (!event) return []
+    return [{ key: 'seminario-gaia', past: isPast(event), node: <GaiaSeminar key="seminario-gaia" /> }]
+  }
+  return eventsFor(group.kind).map(event => ({
+    key: event.slug,
+    past: isPast(event),
+    node: <EventPiece key={event.slug} event={event} />,
+  }))
 }
 
 function WorkshopPlaceholder() {
@@ -208,7 +173,7 @@ function EventPiece({ event }: { event: Off32Event }) {
           {when ? <li>Quando: {when}</li> : null}
           {detailsInCommunity(event) ? <li>{event.outcomes?.[0]}</li> : null}
         </ul>
-        {!open && event.outcomes && event.outcomes.length > 0 ? (
+        {!open && event.outcomes && event.outcomes.length > 0 && !detailsInCommunity(event) ? (
           <ul className="officina32-outcomes">
             {event.outcomes.map(item => <li key={item}>{item}</li>)}
           </ul>

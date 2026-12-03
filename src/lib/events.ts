@@ -72,7 +72,7 @@ export const events: Off32Event[] = [
     format: 'Online su Google Meet',
     audience: 'Community OFF32',
     price: null,
-    status: 'upcoming',
+    status: 'past',
     href: WHATSAPP_INVITE_URL,
     cta: 'Entra nella community',
     image: '/events/conosciamoci.jpg',
