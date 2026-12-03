@@ -106,7 +106,7 @@ export default function Officina32Page() {
           <article>
             <p className="officina32-card-kicker">Per chi è</p>
             <h3>Uno spazio per conoscersi</h3>
-            <p>Per chi vuole uno spazio di confronto, dove le idee diventano progetti. Il gruppo si chiama «{COMMUNITY_GROUP}».</p>
+            <p>Per chi vuole uno spazio di confronto, dove le idee diventano progetti. Facciamo seminari, workshop e meet-up con professionisti, e vogliamo creare connessioni sane.</p>
           </article>
           <article>
             <p className="officina32-card-kicker">Come si entra</p>
