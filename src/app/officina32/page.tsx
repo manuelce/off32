@@ -98,9 +98,6 @@ export default function Officina32Page() {
         <div className="officina32-community-head">
           <p className="officina32-kicker">Manifesto</p>
           <h2 id="officina32-manifesto">{INSTAGRAM_LINE}</h2>
-          <p className="officina32-lead">
-            {COMMUNITY_NAME} è la community WhatsApp di OFF32. Nella bio di Instagram c’è {COMMUNITY_BIO_MENTION}.
-          </p>
         </div>
         <div className="officina32-grid">
           <article>
