@@ -50,6 +50,10 @@ export default function Officina32Page() {
         <img className="officina32-word" src="/officina32/logo.svg" alt="Officina32" />
       </section>
 
+      <div className="officina32-seam">
+        <img className="officina32-mascot" src="/officina32/mascot.png" alt="Mascotte di Officina32" />
+      </div>
+
       <section className="officina32-hero">
         <div className="officina32-hero-copy">
           <p className="officina32-kicker">Community</p>
@@ -165,6 +169,21 @@ export default function Officina32Page() {
           display: block;
           width: min(1320px, 108%);
           height: auto;
+        }
+        .officina32-seam {
+          position: relative;
+          z-index: 6;
+          height: 0;
+        }
+        .officina32-mascot {
+          position: absolute;
+          left: 50%;
+          bottom: 0;
+          width: clamp(148px, 16vw, 210px);
+          height: auto;
+          transform: translate(-50%, 36%);
+          pointer-events: none;
+          user-select: none;
         }
         .officina32-shape { position: absolute; z-index: 3; }
         .officina32-shape.is-plus {
