@@ -108,8 +108,8 @@ function WorkshopPlaceholder() {
   return (
     <article className="officina32-card">
       <div className="officina32-card-body">
-        <p className="officina32-card-kicker officina32-slab">Workshop</p>
-        <h3 className="officina32-slab">In arrivo</h3>
+        <p className="officina32-card-kicker">Workshop</p>
+        <h3>In arrivo</h3>
         <p className="officina32-card-summary">Presto il prossimo workshop.</p>
       </div>
     </article>
@@ -129,11 +129,11 @@ function GaiaSeminar() {
           sizes="(max-width: 900px) 90vw, 30vw"
           style={{ objectFit: 'cover', objectPosition: 'right 28%' }}
         />
-        <span className="officina32-slab">Seminario</span>
+        <span>Seminario</span>
       </div>
       <div className="officina32-card-body">
         <p className="officina32-card-kicker">{event.dateLabel}</p>
-        <h3 className="officina32-slab">Gaia Zuccaro</h3>
+        <h3>Gaia Zuccaro</h3>
         <p className="officina32-card-summary">UI design / interaction design</p>
         <p className="officina32-card-summary">{event.summary}</p>
         <ul className="officina32-meta">
@@ -166,11 +166,11 @@ function EventPiece({ event }: { event: Off32Event }) {
             style={{ objectFit: 'cover', objectPosition: focusFor(event) }}
           />
         ) : null}
-        <span className="officina32-slab">{EVENT_KIND_LABEL[event.kind]}</span>
+        <span>{EVENT_KIND_LABEL[event.kind]}</span>
       </div>
       <div className="officina32-card-body">
         <p className="officina32-card-kicker">{event.dateLabel ?? event.duration ?? 'Senza data'}</p>
-        <h3 className="officina32-slab">{event.title}</h3>
+        <h3>{event.title}</h3>
         <p className="officina32-card-summary">{event.summary}</p>
         <ul className="officina32-meta">
           {event.duration && !open ? <li>Durata: {event.duration}</li> : null}
