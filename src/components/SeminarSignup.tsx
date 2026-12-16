@@ -13,6 +13,7 @@ export default function SeminarSignup({ dateLabel, timeLabel }: SeminarSignupPro
   const [open, setOpen] = useState(false)
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
+  const [source, setSource] = useState('')
   const [consent, setConsent] = useState(false)
   const [status, setStatus] = useState<Status>('idle')
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -41,6 +42,7 @@ export default function SeminarSignup({ dateLabel, timeLabel }: SeminarSignupPro
           subject: 'Iscrizione seminario Gaia Zuccaro',
           message: `Iscrizione al seminario con Gaia Zuccaro. ${when}.`,
           when,
+          source: source.trim(),
         }),
       })
       if (!res.ok) throw new Error('send failed')
@@ -101,6 +103,16 @@ export default function SeminarSignup({ dateLabel, timeLabel }: SeminarSignupPro
                   required
                   value={email}
                   onChange={event => setEmail(event.target.value)}
+                />
+              </label>
+              <label>
+                Come hai scoperto l&apos;evento?
+                <input
+                  name="source"
+                  type="text"
+                  maxLength={200}
+                  value={source}
+                  onChange={event => setSource(event.target.value)}
                 />
               </label>
               <label className="seminar-signup-consent">

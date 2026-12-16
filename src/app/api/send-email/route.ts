@@ -49,6 +49,7 @@ export async function POST(req: Request) {
   const level = String(body.level ?? '').trim()
   const goal = String(body.goal ?? '').trim()
   const schedulePreference = String(body.schedulePreference ?? '').trim()
+  const source = String(body.source ?? '').trim()
   const utmEntries = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']
     .map(key => {
       const value = String(body[key] ?? '').trim()
@@ -70,6 +71,7 @@ export async function POST(req: Request) {
   const safeLevel = escapeHtml(level)
   const safeGoal = escapeHtml(goal)
   const safeSchedule = escapeHtml(schedulePreference)
+  const safeSource = escapeHtml(source)
   const isSeminar = String(body.contactType ?? '') === 'seminario'
   const reply = isSeminar
     ? `Abbiamo ricevuto la tua iscrizione al seminario con Gaia Zuccaro${safeWhen ? `: <strong>${safeWhen}</strong>` : ''}. Ti scriviamo a questo indirizzo i dettagli per partecipare.`
@@ -101,6 +103,7 @@ export async function POST(req: Request) {
             ${safeLevel ? `<p style="margin: 0 0 8px;"><strong>Livello:</strong> ${safeLevel}</p>` : ''}
             ${safeSchedule ? `<p style="margin: 0 0 8px;"><strong>Preferenza oraria:</strong> ${safeSchedule}</p>` : ''}
             ${safeGoal ? `<p style="margin: 0 0 8px;"><strong>Obiettivo:</strong> ${safeGoal}</p>` : ''}
+            ${safeSource ? `<p style="margin: 0 0 8px;"><strong>Come ha scoperto l'evento:</strong> ${safeSource}</p>` : ''}
             ${utmEntries.length ? `<p style="margin: 0 0 8px;"><strong>UTM:</strong> ${utmEntries.join(' · ')}</p>` : ''}
             ${safeWhen ? `<p style="margin: 0 0 24px;"><strong>Quando:</strong> ${safeWhen}</p>` : '<div style="height:16px"></div>'}
             <p style="color: #555; line-height: 1.7; margin: 0;">${safeMessage}</p>
